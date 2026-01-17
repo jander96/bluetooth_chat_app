@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.devj.softpos.presentation.composables.ChatScreen
 import com.devj.softpos.ui.theme.SoftPOSTheme
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.IOException
@@ -102,7 +103,9 @@ class MainActivity : ComponentActivity() {
                             .show()
                     }
                 }
-                Surface(color = MaterialTheme.colorScheme.background) {
+                Surface(
+                    color = MaterialTheme.colorScheme.background
+                ) {
                     when {
                         state.isConnecting -> {
                             Column(
@@ -110,11 +113,17 @@ class MainActivity : ComponentActivity() {
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.Center
                             ) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier
-                                )
+                                CircularProgressIndicator()
                                 Text(text = "Connecting...")
                             }
+                        }
+
+                        state.isConnected -> {
+                            ChatScreen(
+                                state = state,
+                                onDisconnect = viewModel::disconnectFromDevice,
+                                onSendMessage = viewModel::sendMessage
+                            )
                         }
 
                         else -> {
@@ -122,17 +131,16 @@ class MainActivity : ComponentActivity() {
                                 state = state,
                                 onStartScan = viewModel::startScan,
                                 onStopScan = viewModel::stopScan,
-                                onStartServer = viewModel::waitForIncomingConnections,
                                 onDeviceClick = viewModel::connectToDevice,
+                                onStartServer = viewModel::waitForIncomingConnections
                             )
                         }
-
                     }
-
                 }
-
             }
+
         }
     }
-
 }
+
+
