@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SoftPOS</string>
+    <string name="hce_service_description">HCE config file for nfc comm</string>
+    <string name="aid_group_description">aid groud description</string>
+</resources>
